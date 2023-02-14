@@ -7,6 +7,9 @@
 
 exit using ctrl Z + enter
 
+7> install pyspark using :
+ <code> pip install pyspark or conda install pyspark  </code>
+
 6> open pyspark shell using command 
 <code>pyspark</code>
  
