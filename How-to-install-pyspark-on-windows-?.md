@@ -26,3 +26,10 @@ exit using ctrl Z + enter
 PYSPARK_PYTHON=python
 </code>
 [helperlink](https://github.com/polynote/polynote/issues/615)
+
+
+9> go to anaconda prompt and install findspark , ( otherwise jupiter notebook will not find spark and throw error ) 
+
+<code> conda install -c conda-forge findspark  </code>
+
+
