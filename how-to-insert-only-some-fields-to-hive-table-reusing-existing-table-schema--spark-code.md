@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/57677903/how-to-insert-only-some-fields-to-hive-table-reusing-existing-table-schema
