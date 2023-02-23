@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/44338856/create-external-table-hive-location-contains-multiple-files-inside
