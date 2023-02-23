@@ -1,0 +1,1 @@
+ https://stackoverflow.com/questions/25032097/hive-load-specific-columns
