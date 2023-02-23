@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/59722303/how-to-insert-raw-data-into-hive-table-having-different-column-sequence
