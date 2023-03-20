@@ -252,7 +252,40 @@ combined_data.write.mode("overwrite").partitionBy("year", "month").saveAsTable("
 This will create a new table in Hive partitioned by year and month.
 
 -----------------------------------------------------------------------------------------------
+
+### nineth
+
+if i want to introduce a new partition while saving the combined_data dataframe , how can i do that if previous partitions of the two tables have  different name 
+
+<b> Sol : </b>
+
+If you want to introduce a new partition while saving the combined_data DataFrame, you can use the withColumn method to add a new column to the DataFrame that represents the new partition. You can then use the partitionBy method to partition the data by the new column when saving the DataFrame as a new Hive table.
+
+Here is an example code snippet that shows how to introduce a new partition while saving the combined_data DataFrame:
+
 <pre>
+from pyspark.sql.functions import lit
+
+# create a SparkSession object
+spark = SparkSession.builder.appName("CombineTables").getOrCreate()
+
+# read data from Hive tables
+table1 = spark.sql("SELECT col1, col2, col3, col4, year, month FROM table1")
+table2 = spark.sql("SELECT col1, col2, col3, col5, year, day FROM table2")
+
+# combine the data using unionAll
+combined_data = table1.unionAll(table2)
+
+# add a new partition column to the DataFrame
+combined_data = combined_data.withColumn("new_partition_column", lit("new_partition_value"))
+
+# save the combined data as a new Hive table with the new partition
+combined_data.write.mode("overwrite").partitionBy("new_partition_column").saveAsTable("new_table")
+
 </pre>
 
+
+In this code, we first read the data from the two tables table1 and table2. The two tables have different partition column names (year and month for table1, and year and day for table2). We then combine the data using unionAll and add a new partition column to the combined_data DataFrame using the withColumn method. The lit function is used to create a new column with a constant value (new_partition_value).
+
+Finally, we save the combined_data DataFrame as a new Hive table using partitionBy to partition the data by the new column we added. The resulting table will have partitions for the original partition columns from the two input tables (year, month, and day) as well as the new partition column (new_partition_column).
 
