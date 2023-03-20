@@ -246,8 +246,12 @@ For example, suppose table1 has partition columns year and month, and table2 has
 Note that if you want to customize the partitioning of the new table, you can use the partitionBy method of the DataFrameWriter. This method allows you to specify the columns to use for partitioning the data in the new table. For example, if you only want to partition the data by year and month, you can use the following code:
 
 <pre>
-</pre>
+combined_data.write.mode("overwrite").partitionBy("year", "month").saveAsTable("new_table")
 
+</pre>
+This will create a new table in Hive partitioned by year and month.
+
+-----------------------------------------------------------------------------------------------
 <pre>
 </pre>
 
